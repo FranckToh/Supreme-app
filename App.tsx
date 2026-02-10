@@ -16,6 +16,8 @@ const App: React.FC = () => {
   const [isThinking, setIsThinking] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
+  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+
   // Audio Context Ref to prevent memory leaks and browser limits
   const audioContextRef = useRef<AudioContext | null>(null);
 
@@ -121,9 +123,14 @@ const App: React.FC = () => {
     const rule = MISSION_DATA.find(r => r.id === activeRuleId);
     if (!rule) return;
 
+    if (!apiKey) {
+      setDisplayText('Navigator Offline: Missing GEMINI_API_KEY. Add it to .env.local and reconnect.');
+      return;
+    }
+
     setIsThinking(true);
     try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        const ai = new GoogleGenAI({ apiKey });
         
         // 1. Generate the wise explanation Text
         const textPrompt = `

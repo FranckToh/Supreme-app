@@ -13,7 +13,7 @@
    ```
 4. Open `http://localhost:5173` and press **CONSULT NAVIGATOR** after selecting a rule.
 
-## Deploy on Vercel
+## Deploy on Vercel (manual)
 1. Push this repo to GitHub.
 2. Import into Vercel as a **Vite** app.
 3. Add environment variable:
@@ -22,6 +22,21 @@
    - Build command: `npm run build`
    - Output directory: `dist`
 5. Deploy.
+
+## Auto-deploy to Vercel from GitHub Actions
+This repo includes `.github/workflows/deploy-vercel.yml`.
+
+Add these GitHub repository secrets:
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+- `VITE_GEMINI_API_KEY`
+
+Then push to `main` (or run the workflow manually). The workflow will:
+1. Install dependencies
+2. Build the Vite app
+3. Build a Vercel deployment
+4. Deploy to production
 
 ## Deploy on Netlify
 1. Connect the repo in Netlify.

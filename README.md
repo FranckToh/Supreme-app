@@ -10,11 +10,16 @@ View your app in AI Studio: https://ai.studio/apps/drive/1QwJUZHFlhTJocJ50-VuWS7
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Copy env file and set your Gemini key:
+   `cp .env.example .env.local`
+3. Set `VITE_GEMINI_API_KEY` in `.env.local`.
+4. Run the app:
    `npm run dev`
+
+## Deploy
+
+See [DEPLOY.md](./DEPLOY.md) for Vercel and Netlify deployment steps.
